@@ -29,7 +29,9 @@ to check your work.
 
 ## Gaps
 
-- **Scenario with no automated evidence:**
-- **Why it matters:**
-- **Unconfirmed capability:**
-- **Who could confirm it:**
+- **Scenario with no automated evidence:003-US1-AS1**
+- **Why it matters:If confidence thresholds aren't enforced, low-confidence documents could bypass human review and be auto-routed, causing misclassified documents to reach wrong queues and creating rework, delays, and member dissatisfaction.**
+- **Unconfirmed capability:The classification system reliably produces confidence scores between 0 and 1 for each document type at the moment of intake.**
+- **Who could confirm it:Product Manager (or Product Owner, Claims Processing) — confirms the 0.90 threshold aligns with acceptable risk tolerances for claim forms and other document types
+Operations Lead (or Director, Claims Operations) — confirms that documents routed to human review can be efficiently reviewed and reclassified when confidence is below threshold
+Engineering Lead (or Platform Engineering) — confirms the routing logic correctly gates auto-routing on confidence >= threshold and sends lower-confidence documents to the human-review queue with traceable reason codes**
