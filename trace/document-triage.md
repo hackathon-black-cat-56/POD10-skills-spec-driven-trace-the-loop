@@ -13,21 +13,19 @@ to check your work.
 | Feature | features/document-triage.feature, "Confidence determines who routes a claim form" (0.96, 0.90 and 0.72) |
 | Code | src/document-triage.js, triageDocument: confidence < threshold sends the document to human-review |
 | Evidence | npm run test:bdd -- --tags @003-US1-AS1: 3 scenarios (3 passed) |
-| Not proven by the evidence | That a document sent to human review carries a reason, and that Operations can change a type's threshold (003-FR-005) |git add trace/document-triage.md
-git commit -m "Trace 003-US1-AS1 from intent to evidence"
-git push -u origin trace-triage
+| Not proven by the evidence | That a document sent to human review carries a reason, and that Operations can change a type's threshold (003-FR-005) |
 
 ## Trace 2
 
 | Link | What you found |
 | --- | --- |
-| Intent | |
-| Requirement | |
-| Scenario | |
-| Feature | |
-| Code | |
-| Evidence | |
-| Not proven by the evidence | |
+| Intent | Brief prompt: "Classify each document with a confidence score; auto-route confident ones, send the rest to people." |
+| Requirement | 003-FR-014 (primary): deadline clock starts at receipt for prior-authorization, appeal or grievance; 003-FR-015 (secondary): expedited documents flagged and queued first; 003-FR-016: on-call queue notified when expedited documents arrive outside business hours |
+| Scenario | 003-US4-AS3: expedited appeal received at "2026-11-21T23:40:00Z" (11:40 p.m. Saturday); clock starts at receipt time; on-call queue is notified |
+| Feature | features/document-triage.feature, tagged @003-US4-AS3 @003-FR-014 |
+| Code | 	src/document-triage.js, triageDocument: for TIMED types (prior-authorization, appeal-or-grievance), returns clockStartsAt: receivedAt and priority: expedited when expedited flag is true or urgencyUncertain is true |
+| Evidence | npm run test:bdd -- --tags "@003-US4-AS3": 1 scenario (1 passed), 3 steps (3 passed); unit test verifies clock starts at receipt time and priority is set to expedited |
+| That the on-call queue is actually notified (003-FR-016). The test verifies clockStartsAt and priority: 'expedited' are returned, but does not verify notification to an on-call queue system. No external notification mechanism is tested or implemented in the visible code. |
 
 ## Gaps
 
