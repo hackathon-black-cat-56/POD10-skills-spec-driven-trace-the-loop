@@ -29,9 +29,9 @@ to check your work.
 
 ## Gaps
 
-- **Scenario with no automated evidence:003-US1-AS1**
-- **Why it matters:If confidence thresholds aren't enforced, low-confidence documents could bypass human review and be auto-routed, causing misclassified documents to reach wrong queues and creating rework, delays, and member dissatisfaction.**
-- **Unconfirmed capability:The classification system reliably produces confidence scores between 0 and 1 for each document type at the moment of intake.**
-- **Who could confirm it:Product Manager (or Product Owner, Claims Processing) — confirms the 0.90 threshold aligns with acceptable risk tolerances for claim forms and other document types
-Operations Lead (or Director, Claims Operations) — confirms that documents routed to human review can be efficiently reviewed and reclassified when confidence is below threshold
-Engineering Lead (or Platform Engineering) — confirms the routing logic correctly gates auto-routing on confidence >= threshold and sends lower-confidence documents to the human-review queue with traceable reason codes**
+- **Scenario with no automated evidence:003-US1-AS3**
+- **Why it matters:If multi-document faxes aren't split correctly, mismatched documents could be routed together, causing appeals to be classified as medical records (or vice versa), missing deadline clocks, and routing to wrong queues with severe compliance and member-service consequences.**
+- **Unconfirmed capability:The document splitting system can reliably detect page boundaries and identify when a single fax contains multiple distinct documents with sufficient confidence to flag uncertain cases for human review.**
+- **Who could confirm it:Engineering Lead (or Platform Engineering) — confirms the splitting algorithm correctly detects document boundaries and routes uncertain splits to human review with the original fax pages preserved
+Operations Lead (or Director, Intake Processing) — confirms that reviewers can efficiently confirm or correct splits and that the system preserves both the original fax and the split results for audit
+Compliance Officer (or Privacy & Compliance) — confirms that document splits do not risk cross-contamination of sensitive data between unrelated member records**
