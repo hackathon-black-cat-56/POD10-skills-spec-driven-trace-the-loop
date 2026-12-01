@@ -25,7 +25,7 @@ to check your work.
 | Feature | features/document-triage.feature, tagged @003-US4-AS3 @003-FR-014 |
 | Code | 	src/document-triage.js, triageDocument: for TIMED types (prior-authorization, appeal-or-grievance), returns clockStartsAt: receivedAt and priority: expedited when expedited flag is true or urgencyUncertain is true |
 | Evidence | npm run test:bdd -- --tags "@003-US4-AS3": 1 scenario (1 passed), 3 steps (3 passed); unit test verifies clock starts at receipt time and priority is set to expedited |
-| That the on-call queue is actually notified (003-FR-016). The test verifies clockStartsAt and priority: 'expedited' are returned, but does not verify notification to an on-call queue system. No external notification mechanism is tested or implemented in the visible code. |
+| Not proven by the evidence | That the on-call queue is actually notified (003-FR-016). The test verifies clockStartsAt and priority: 'expedited' are returned, but does not verify notification to an on-call queue system. No external notification mechanism is tested or implemented in the visible code. |
 
 ## Gaps
 
